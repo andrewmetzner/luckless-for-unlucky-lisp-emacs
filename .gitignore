@@ -1,0 +1,7 @@
+out/
+*~
+*.elc
+.DS_Store
+static/
+pages/
+posts/

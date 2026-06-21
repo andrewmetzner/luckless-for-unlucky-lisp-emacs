@@ -1,0 +1,8 @@
+#+BEGIN_EXPORT html
+<div id="postamble" class="status">
+<p class="postamble"><a href="/">unluckylisp.com</a> · %CREATOR_INFO%</p>
+</div>
+</div><!-- .site-frame -->
+</body>
+</html>
+#+END_EXPORT

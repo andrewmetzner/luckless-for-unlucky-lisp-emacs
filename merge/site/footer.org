@@ -1,0 +1,9 @@
+#+BEGIN_EXPORT html
+</main>
+<div id="postamble" class="status">
+<p class="postamble">%POSTAMBLE_INFO%</p>
+</div>
+</div>
+</body>
+</html>
+#+END_EXPORT

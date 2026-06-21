@@ -1,0 +1,122 @@
+#+TITLE: unluckylisp — gikoru blog generator
+#+AUTHOR:
+#+DATE:
+
+A static blog generator for Emacs Org mode. Converts =.org= files in =posts/= to a static HTML blog with archive, tags, and Atom feed support.
+
+* Features
+
+- *Org-based blogging*: Write posts in Org mode with metadata headers
+- *Pagination*: Configurable posts-per-page with automatic index pagination
+- *Tags*: Automatic tag-based post organization
+- *Archive*: Browse posts organized by year and month
+- *Atom Feed*: Auto-generated feed for all public posts
+- *Password Protection*: Optional per-post encryption with SHA-256
+- *LaTeX/Math*: MathJax integration for $\LaTeX$ and display equations
+- *Static Assets*: Copy CSS, JS, and other static files to output
+
+* Directory Structure
+
+#+BEGIN_EXAMPLE
+posts/              -- Org source files for blog posts
+merge/blog/         -- HTML templates (head.org, header.org, footer.org)
+static/blog/        -- Static assets (CSS, JS, images)
+pages/                 -- Static pages (converted to HTML)
+out/blog/           -- Generated HTML output (gitignored)
+static/             -- static files, images for site
+#+END_EXAMPLE
+
+* Emacs Config Integration
+
+Add to your =.emacs= or =init.el=:
+
+#+BEGIN_SRC elisp
+(load-file "~/path/to/luckless-unluckylisp/gikoru.el")
+
+;; Quick build command
+(define-key global-map (kbd "C-c b") #'gikoru)
+
+;; Or add to a menu / hydra
+(defhydra hydra-blog (:color blue :hint nil)
+  "
+  Blog:
+  _b_: Build blog
+  _p_: Build and preview
+  "
+  ("b" (progn
+         (gikoru)
+         (message "Blog built to out/blog/"))
+   :exit t)
+  ("p" (progn
+         (gikoru)
+         (browse-url "file:///absolute/path/to/out/blog/index.html"))
+   :exit t))
+#+END_SRC
+
+* Post Metadata Format
+
+Each =.org= file should have these headers:
+
+#+BEGIN_SRC org
+#+POST-TITLE: Your Post Title
+#+TIME: 2026-06-21T10:30:00+00:00
+#+SECTION: optional-section-name
+#+PUBLIC: yes
+#+TAGS: tag1 tag2 tag3
+
+(optional) Password-protected posts:
+#+PROTECTED: yes
+#+PASSWORD: your-password-hash
+#+PASSWORD-HINT: optional hint text
+#+END_SRC
+
+* Configuration
+
+Edit these constants in =gikoru.el=:
+
+- =gikoru-site-root=: URL path for the blog (e.g., =/blog= or =/=)
+- =gikoru-posts-per-page=: Posts per index page (default: 10)
+- =gikoru-atom-*=: Atom feed metadata
+
+* Usage
+
+** Build the blog
+
+#+BEGIN_SRC elisp
+M-x gikoru
+#+END_SRC
+
+This will:
+1. Export all public Org posts to HTML
+2. Generate paginated index
+3. Create tag pages and archive
+4. Copy static assets
+5. Generate Atom feed
+
+** Watching for changes
+
+If you want to rebuild on file changes, add a hook:
+
+#+BEGIN_SRC elisp
+(add-hook 'after-save-hook
+          (lambda ()
+            (when (string-match "/posts/.*\\.org$" buffer-file-name)
+              (gikoru))))
+#+END_SRC
+
+* Output
+
+All HTML is generated in =out/blog/=:
+- =out/blog/index.html= — Main blog index
+- =out/blog/posts/*.html= — Individual posts
+- =out/blog/archive/index.html= — Full archive
+- =out/blog/tags/*.html= — Tag pages
+- =out/blog/index.atom= — Atom feed
+
+* Notes
+
+- Posts require =#+PUBLIC: yes= to be published
+- Timestamps must be ISO 8601 format
+- Tag links are auto-generated in post footers
+- LaTeX math renders via MathJax (CDN)
+- Uses Emacs' built-in =org-export-as= for HTML generation

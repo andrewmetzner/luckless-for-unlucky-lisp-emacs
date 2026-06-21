@@ -1,0 +1,10 @@
+#+BEGIN_EXPORT html
+<body>
+<div class="site-frame">
+  <header class="blog-header">
+    <div class="blog-title"><a href="/blog/">wizard blog</a></div>
+    <nav class="blog-nav">
+      <a href="/blog/">posts</a><span class="sep"> · </span><a href="/blog/tags">tags</a><span class="sep"> · </span><a href="/blog/archive">archive</a><span class="sep"> · </span><a href="/blog/index.atom">feed</a><span class="sep"> · </span><a href="/">λ home</a>
+    </nav>
+  </header>
+#+END_EXPORT
