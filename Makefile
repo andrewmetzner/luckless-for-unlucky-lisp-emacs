@@ -11,7 +11,7 @@
 ##   make clean         - remove out/ (leaves sources intact)
 ##
 
-V2 := /home/akai/prog/user/unluckylisp
+V2 := $(dir $(abspath $(lastword $(MAKEFILE_LIST))))
 
 .PHONY: all static catswithsicp site blog publish clean
 
